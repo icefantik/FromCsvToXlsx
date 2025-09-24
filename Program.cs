@@ -14,7 +14,7 @@ internal class Program
     [Obsolete]
     private static void Main(string[] args)
     {
-        ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+        ExcelPackage.License.SetNonCommercialPersonal("Peter");
 
         if (!Directory.Exists(inputFilesPath))
         {
@@ -45,8 +45,6 @@ internal class Program
             }
 
             lineNumber = 1;
-
-            //new StreamReader(@"");
         }
     }
 
@@ -65,7 +63,7 @@ internal class Program
 
             for (int i = 0; i < data.Length; i++)
             {
-                worksheet.Cells[i + 1, lineNumber].Value = data[i];
+                worksheet.Cells[lineNumber, i+1].Value = data[i];
             }
 
             package.Save();
